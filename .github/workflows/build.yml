@@ -38,3 +38,12 @@ jobs:
 
       - name: Run build script
         run: ./scripts/build-board.sh ${{ matrix.board }} 
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Minty-${{ matrix.board }}
+          path: |
+            **/*.uf2
+            **/*.bin
+            !pico-sdk/**
