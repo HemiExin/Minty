@@ -1,3 +1,4 @@
+set INTYBASIC_INSTALL=C:\IntyBASIC
 
 intybasic MiNTY.bas MiNTY.asm "%INTYBASIC_INSTALL%\lib"
 as1600 MiNTY.asm -o MiNTY.bin

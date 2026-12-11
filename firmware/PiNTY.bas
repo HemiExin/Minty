@@ -169,7 +169,9 @@
     ' NEXT I
 
     ' Wait for card to be ready and minimum delay
-    WHILE (PI_STATUS<>PI_STAT_READY)
+    I = 30
+    WHILE (PI_STATUS<>PI_STAT_READY) OR (I>0)
+        IF I>0 THEN I = I - 1
         WAIT
     WEND
 
@@ -197,3 +199,10 @@
     ' Infinite loop till getting reseted by card
     ASM InfiniteLoop:
     ASM    B InfiniteLoop
+
+'
+' DATA
+'
+    ' INCLUDE "Pinty_logo.bas"
+    ' INCLUDE "text.bas"
+    ' INCLUDE "Sounds.bas"
